@@ -14,9 +14,7 @@ public:
 };
 
 int main() {
-    Node *last = NULL;
-    Node *newNode;
-    Node *temp;
+    Node *last = NULL, *newNode , *temp;
 
     // Insert 10
     newNode = new Node(10);
