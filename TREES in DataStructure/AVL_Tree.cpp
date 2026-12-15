@@ -34,7 +34,7 @@ Node* rightRotation(Node *root)
     child->right = root;
     root->left = childRight;
 
-    //update the hieght 
+    //update the height 
     root->height = 1 + max(getheight(root->left),getheight(root->right));
     child->height = 1 + max(getheight(child->left),getheight(child->right));
     return child;
