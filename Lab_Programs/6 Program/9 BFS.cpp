@@ -1,56 +1,118 @@
-#include <iostream>
-#include <queue>
+// #include <iostream>
+// #include <vector>
+// #include <list>
+// #include <queue>
+// using namespace std;
+
+// class Graph {
+//     int V;
+//     vector<list<int>> l;
+
+// public:
+//     Graph(int V) {
+//         this->V = V;
+//         l.resize(V);
+//     }
+
+//     void addEdge(int u, int v) { 
+//         l[u].push_back(v);
+//         l[v].push_back(u);
+//     }
+
+//     void bfs() {
+//         queue<int> Q;
+//         vector<bool> vis(V, false);  // V --> visited vector 
+
+//         Q.push(0);
+//         vis[0] = true;
+
+//         while (Q.size() > 0) {
+//             int u = Q.front();
+//             Q.pop();// u-->src 
+
+//             cout << u << " ";
+
+//             for (int v : l[u]) {//V-->imidiate nieghbour
+//                 if (!vis[v]) {
+//                     vis[v] = true;
+//                     Q.push(v);
+//                 }
+//             }
+//         }
+
+//         cout << endl;
+//     }
+// };
+
+// int main() {
+//     Graph g(5);
+
+//     g.addEdge(0, 1);
+//     g.addEdge(0, 2);
+//     g.addEdge(1, 3);
+//     g.addEdge(2, 4);
+
+//     cout << "BFS Traversal: ";
+//     g.bfs();
+
+//     return 0;
+// }
+
+#include<iostream>
+#include<vector>
+#include<queue>
+#include<list>
+
 using namespace std;
 
-class Graph {
+class Graph{
+    
+    int V;// Stores total Vertices  
+    vector<list<int>>l;
+
 public:
-    int a[10][10] = {}, n;
+      Graph(int V){
+        this->V = V;
+        l.resize(V);
+      }
+      void addEdge(int u,int v){
+        l[u].push_back(v);
+        l[v].push_back(u);
+      }
+      void bfs(){
+        queue<int>Q;
+        vector<bool>vis(V , false);
 
-    void input() {
-        int e, u, v;
-        cout << "Enter vertices and edges: ";
-        cin >> n >> e;
+        Q.push(0);
+        vis[0] = true;
 
-        cout << "Enter edges:\n";
-        for (int i = 0; i < e; i++) {
-            cin >> u >> v;
-            a[u][v] = a[v][u] = 1;
-        }
-    }
+        while(Q.size() > 0){
+            int u = Q.front();
+            Q.pop();
 
-    void BFS(int start) {
-        bool visited[10] = {};
-        queue<int> q;
+            cout<<u<<" ";// print the current vertex 
 
-        q.push(start);
-        visited[start] = true;
-
-        while (!q.empty()) {
-            int v = q.front();
-            q.pop();
-            cout << v << " ";
-
-            for (int i = 0; i < n; i++) {
-                if (a[v][i] && !visited[i]) {
-                    q.push(i);
-                    visited[i] = true;
+            for(int v:l[u]){
+                if(!vis[v]){
+                    vis[v] = true;
+                    Q.push(v);
                 }
             }
         }
-    }
+        cout<<endl;
+
+      }
 };
+int main()
+{
 
-int main() {
-    Graph g;
-    int start;
+    Graph g(5);
+    g.addEdge(0,1);
+    g.addEdge(0,2);
+    g.addEdge(1,3);
+    g.addEdge(2,4);
+       
 
-    g.input();
-
-    cout << "Enter starting vertex: ";
-    cin >> start;
-
-    cout << "BFS Traversal: ";
-    g.BFS(start);
 
     return 0;
 }

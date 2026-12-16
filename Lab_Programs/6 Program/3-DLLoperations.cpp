@@ -1,66 +1,124 @@
-// #include<iostream>
-// using namespace std;
-// class Node{
-//     public:
-//     int data;
-//     Node *next;
-//     Node *prev;
-//     Node(int value){
-//         data = value;
-//         next = NULL;
-//         prev = NULL;
-//     }
-// };
-// int main(){
+#include <iostream>
+using namespace std;
 
-//     Node *head = NULL;
-//     Node *tail = NULL;
+class Node {
+public:
+    int data;
+    Node *next;
+    Node *prev;
 
-  
-//     // Inserting the Node 
-//     Node *newNode = new Node(10);
-//     head = tail = newNode;
+    Node(int value) {
+        data = value;
+        next = NULL;
+        prev = NULL;
+    }
+};
 
-//     // again insert 
-//     newNode  = new  Node(20);
-//     tail->next = newNode;
-//     newNode->prev = tail;
-//     tail = newNode;
+Node *head = NULL;
+Node *tail = NULL;
 
-//     newNode = new Node(30);
-//     tail->next = newNode;
-//     newNode->prev = tail;
-//     tail = newNode;
+// Insertion at beginning
+void insertBegin(int value) {
+    Node *newNode = new Node(value);
 
-//     // Display the DLL
-//     cout<<"Doubly Linked list : \n";
+    if (head == NULL) {
+        head = tail = newNode;
+    }
+    else {
+        newNode->next = head;
+        head->prev = newNode;
+        head = newNode;
+    }
+}
 
-//     Node *temp = head;
+// Insertion at end
+void insertEnd(int value) {
+    Node *newNode = new Node(value);
 
-//     while(temp!=NULL){
-//         cout<<temp->data<<" ";
-//         temp = temp->next;
-//     }
-//     temp = head;
-    
-//     if(head == NULL){
-//         head = tail = NULL;
-//     }
-//     else{
-//         head = head->next;
-//         head->prev = NULL;
-//     }
-//     delete temp;
+    if (head == NULL) {
+        head = tail = newNode;
+    }
+    else {
+        tail->next = newNode;
+        newNode->prev = tail;
+        tail = newNode;
+    }
+}
 
-//     cout<<"After deletion : \n";
+// Deletion from beginning
+void deleteBegin() {
+    if (head == NULL)
+        return;
 
-//     temp = head;
+    Node *temp = head;
+    head = head->next;
 
-//     while(temp != NULL){
-//         cout<<temp->data<<" ";
-//         temp = temp->next;
-//     }
-//     return 0;
-// }
+    if (head != NULL)
+        head->prev = NULL;
+    else
+        tail = NULL;
 
+    delete temp;
+}
 
+// Deletion from end
+void deleteEnd() {
+    if (tail == NULL)
+        return;
+
+    Node *temp = tail;
+    tail = tail->prev;
+
+    if (tail != NULL)
+        tail->next = NULL;
+    else
+        head = NULL;
+
+    delete temp;
+}
+
+// Display the doubly linked list
+void display() {
+    Node *temp = head;
+
+    while (temp != NULL) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+
+    cout << endl;
+}
+
+int main() {
+
+    // Create initial list
+    insertEnd(10);
+    insertEnd(20);
+    insertEnd(30);
+    insertEnd(40);
+
+    cout << "Original List: ";
+    display();
+
+    insertBegin(5);
+    cout << "Insertion at Beginning: ";
+    display();
+
+    insertEnd(50);
+    cout << "Insertion at End: ";
+    display();
+
+    deleteBegin();
+    cout << "Deletion from Beginning: ";
+    display();
+
+    deleteEnd();
+    cout << "Deletion from End: ";
+    display();
+
+    // Free remaining memory
+    while (head != NULL)
+        deleteBegin();
+
+    return 0;
+}

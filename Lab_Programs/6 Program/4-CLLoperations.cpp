@@ -1,5 +1,4 @@
-
-#include<iostream>
+#include <iostream>
 using namespace std;
 
 class Node {
@@ -13,65 +12,27 @@ public:
     }
 };
 
-int main() {
-    Node *last = NULL, *newNode , *temp;
+Node *last = NULL;
 
-    // Insert 10
-    newNode = new Node(10);
-    last = newNode;
-    last->next = last;
+// Insertion at beginning
+void insertBegin(int value) {
+    Node *newNode = new Node(value);
 
-    // Insert 20
-    newNode = new Node(20);
-    newNode->next = last->next;
-    last->next = newNode;
-    last = newNode;
-
-    // Insert 40
-    newNode = new Node(40);
-    newNode->next = last->next;
-    last->next = newNode;
-    last = newNode;
-
-    // Traversal
-    cout << "Circular Linked List: ";
-    temp = last->next;
-
-    while(temp != last) {
-        cout << temp->data << " ";
-        temp = temp->next;
-    }
-    cout << temp->data << endl;
-
-    // Deletion from beginning
-    temp = last->next;
-
-    if(temp == last) {
-        delete last;
-        last = NULL;
+    if (last == NULL) {
+        last = newNode;
+        last->next = last;
     }
     else {
-        last->next = temp->next;
-        delete temp;
+        newNode->next = last->next;
+        last->next = newNode;
     }
+}
 
-    // Display after deletion
-    cout << "After deletion: ";
+// Insertion at end
+void insertEnd(int value) {
+    Node *newNode = new Node(value);
 
-    if(last != NULL) {
-        temp = last->next;
-
-        while(temp != last) {
-            cout << temp->data << " ";
-            temp = temp->next;
-        }
-        cout << temp->data << endl;
-    }
-
-    // Insert 50
-    newNode = new Node(50);
-
-    if(last == NULL) {
+    if (last == NULL) {
         last = newNode;
         last->next = last;
     }
@@ -80,16 +41,94 @@ int main() {
         last->next = newNode;
         last = newNode;
     }
+}
 
-    // Final traversal
-    cout << "After inserting 50: ";
-    temp = last->next;
+// Deletion from beginning
+void deleteBegin() {
+    if (last == NULL)
+        return;
 
-    while(temp != last) {
+    Node *temp = last->next;
+
+    if (temp == last) {
+        last = NULL;
+    }
+    else {
+        last->next = temp->next;
+    }
+
+    delete temp;
+}
+
+// Deletion from end
+void deleteEnd() {
+    if (last == NULL)
+        return;
+
+    Node *temp = last->next;
+
+    if (temp == last) {
+        delete last;
+        last = NULL;
+    }
+    else {
+        while (temp->next != last) {
+            temp = temp->next;
+        }
+
+        temp->next = last->next;
+        delete last;
+        last = temp;
+    }
+}
+
+// Display circular linked list
+void display() {
+    if (last == NULL) {
+        cout << "List is empty" << endl;
+        return;
+    }
+
+    Node *temp = last->next;
+
+    do {
         cout << temp->data << " ";
         temp = temp->next;
-    }
-    cout << temp->data << endl;
+    } while (temp != last->next);
+
+    cout << endl;
+}
+
+int main() {
+
+    // Create initial list
+    insertEnd(10);
+    insertEnd(20);
+    insertEnd(30);
+    insertEnd(40);
+
+    cout << "Original List: ";
+    display();
+
+    insertBegin(5);
+    cout << "Insertion at Beginning: ";
+    display();
+
+    insertEnd(50);
+    cout << "Insertion at End: ";
+    display();
+
+    deleteBegin();
+    cout << "Deletion from Beginning: ";
+    display();
+
+    deleteEnd();
+    cout << "Deletion from End: ";
+    display();
+
+    // Free remaining memory
+    while (last != NULL)
+        deleteBegin();
 
     return 0;
 }

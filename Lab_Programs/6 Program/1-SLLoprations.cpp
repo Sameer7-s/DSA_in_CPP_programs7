@@ -1,200 +1,173 @@
 // #include<iostream>
 // using namespace std;
+
 // class Node{
 //     public:
 //     int data;
 //     Node *next;
+
 //     Node(int value){
 //         data = value;
 //         next = NULL;
 //     }
 // };
+
 // int main()
 // {
 //     Node *head = NULL;
 //     Node *temp;
+//     Node *newNode;
 
 //     head = new Node(10);
 //     head->next = new Node(20);
 //     head->next->next = new Node(30);
-//     head->next->next->next= new Node(40);
+//     head->next->next->next = new Node(40);
 
-//     cout<<"Linked list : "<<" ";
-//     for(temp=head;temp!=NULL;temp=temp->next){
+//     cout<<"Linked list : ";
+//     for(temp=head; temp!=NULL; temp=temp->next){
 //         cout<<temp->data<<" ";
 //     }
-//     // Delteting first Node
+
+//     // Inserting first Node
+//     newNode = new Node(5);
+//     newNode->next = head;
+//     head = newNode;
+
+//     cout<<"\nAfter inserting first Node : ";
+//     for(temp=head; temp!=NULL; temp=temp->next){
+//         cout<<temp->data<<" ";
+//     }
+
+//     // Inserting last Node
+//     newNode = new Node(50);
+//     temp = head;
+
+//     while(temp->next != NULL){
+//         temp = temp->next;
+//     }
+//     temp->next = newNode;
+
+//     cout<<"\nAfter inserting last Node : ";
+//     for(temp=head; temp!=NULL; temp=temp->next){
+//         cout<<temp->data<<" ";
+//     }
+
+//     // Deleting first Node
 //     temp = head;
 //     head = head->next;
 //     delete temp;
 
-//     cout<<"\nAfter deleting first : "<<" ";
-//     for(temp=head;temp!=NULL;temp = temp->next){
+//     cout<<"\nAfter deleting first Node : ";
+//     for(temp=head; temp!=NULL; temp=temp->next){
 //         cout<<temp->data<<" ";
 //     }
 
-//     // Deleting thex` Last Node 
-
+//     // Deleting last Node
 //     temp = head;
 //     while(temp->next->next != NULL){
-//           temp = temp->next;
+//         temp = temp->next;
 //     }
 //     delete temp->next;
 //     temp->next = NULL;
 
-//     cout<<"\nAfter deleting last Node : "<<" ";
-//     for(temp = head;temp!=NULL;temp=temp->next){
+//     cout<<"\nAfter deleting last Node : ";
+//     for(temp=head; temp!=NULL; temp=temp->next){
 //         cout<<temp->data<<" ";
+//     }
+
+//     // Free remaining nodes
+//     while(head != NULL){
+//         temp = head;
+//         head = head->next;
+//         delete temp;
 //     }
 
 //     return 0;
 // }
 
-
-#include <iostream>
+#include<iostream>
 using namespace std;
-
-struct Node
-{
+class Node{
+    public:
     int data;
-    Node *left, *right;
+    Node *next;
+    Node(int value){
+        data = value;
+        next = NULL;
+        
+    }
 };
-
-// Create a new node
-Node* insert(Node* root, int x)
-{
-    if (root == NULL)
-    {
-        Node* temp = new Node();
-        temp->data = x;
-        temp->left = temp->right = NULL;
-        return temp;
-    }
-
-    if (x < root->data)
-        root->left = insert(root->left, x);
-    else if (x > root->data)
-        root->right = insert(root->right, x);
-
-    return root;
-}
-
-// Search an element
-void search(Node* root, int x)
-{
-    if (root == NULL)
-        cout << "Element not found";
-    else if (root->data == x)
-        cout << "Element found";
-    else if (x < root->data)
-        search(root->left, x);
-    else
-        search(root->right, x);
-}
-
-// Find minimum node
-Node* minimum(Node* root)
-{
-    if (root->left == NULL)
-        return root;
-
-    return minimum(root->left);
-}
-
-// Delete a node
-Node* deleteNode(Node* root, int x)
-{
-    if (root == NULL)
-        return root;
-
-    if (x < root->data)
-        root->left = deleteNode(root->left, x);
-
-    else if (x > root->data)
-        root->right = deleteNode(root->right, x);
-
-    else
-    {
-        if (root->left == NULL)
-            return root->right;
-
-        else if (root->right == NULL)
-            return root->left;
-
-        Node* temp = minimum(root->right);
-        root->data = temp->data;
-        root->right = deleteNode(root->right, temp->data);
-    }
-
-    return root;
-}
-
-// Inorder Traversal
-void inorder(Node* root)
-{
-    if (root != NULL)
-    {
-        inorder(root->left);
-        cout << root->data << " ";
-        inorder(root->right);
-    }
-}
-
 int main()
 {
-    Node* root = NULL;
-    int choice, x;
+    Node *head = NULL;
+    Node *newNode;
+    Node *temp;
 
-    do
-    {
-        cout << "\n\n1. Insertion";
-        cout << "\n2. Searching";
-        cout << "\n3. Deletion";
-        cout << "\n4. Traversal";
-        cout << "\n5. Exit";
+    head = new Node(10);
+    head->next = new Node(30);
+    head->next->next = new Node(40);
+    head->next->next->next = new Node(50);
 
-        cout << "\nEnter choice: ";
-        cin >> choice;
+    // display the current linked list 
+    cout<<"Linked List : "<<" ";
+    for(temp=head;temp!=NULL;temp = temp->next){
+        cout<<temp->data<<" ";
+    }
 
-        switch (choice)
-        {
-            case 1:
-                cout << "Enter value: ";
-                cin >> x;
-                root = insert(root, x);
-                break;
+    // insertion from the begining 
+    newNode = new Node(5);
+    newNode->next = head;
+    head = newNode;
 
-            case 2:
-                cout << "Enter value to search: ";
-                cin >> x;
-                search(root, x);
-                break;
+    // Display the insertion 
+    cout<<"\nAfter inserting value in starting : "<<" ";
+    for(temp = head;temp!=NULL;temp = temp->next){
+        cout<<temp->data<<" ";
+    }
 
-            case 3:
-                cout << "Enter value to delete: ";
-                cin >> x;
-                root = deleteNode(root, x);
-                cout << "Node deleted (if present)";
-                break;
+    // insertion at last 
+    newNode = new Node(70);
+    temp = head;
 
-            case 4:
-                cout << "Inorder Traversal: ";
-                inorder(root);
-                break;
+    while(temp->next !=NULL){
+        temp = temp->next;
+    }
+    temp->next = newNode;
+    cout<<"\nAfter insertion at end : "<<" ";
+    for(temp = head; temp!= NULL;temp = temp->next){
+        cout<<temp->data<<" ";
+    }
 
-            case 5:
-                cout << "Exiting...";
-                break;
 
-            default:
-                cout << "Invalid choice";
-        }
+    // deletion from begining
+    temp = head;
+    head = head->next;
+    delete temp;
+    
+    cout<<"\nAfter Deletion from starting : ";
+    for(temp = head;temp != NULL; temp = temp->next){
+        cout<<temp->data<<" ";
+    }
 
-    } while (choice != 5);
+    // Deletion from Ending
+    temp = head;
+    while(temp->next->next != NULL){
+        temp = temp->next;
+    }
+    delete temp->next;
+    temp->next = NULL;
 
+    cout<<"\nAfter Deletion from end : ";
+    for(temp = head;temp !=NULL;temp = temp->next){
+        cout<<temp->data<<" ";
+    }
+
+    // Traversal 
+
+    cout<<"\nFinal Linked List : "<<" ";
+    for(temp = head;temp !=NULL;temp = temp->next){
+        cout<<temp->data<<" ";
+    }
+    
     return 0;
 }
-
-
-
-

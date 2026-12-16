@@ -1,61 +1,60 @@
-#include<iostream>
-using namespace std;
-class Node{
-    public:
-    int data;
-    Node *next;
-    Node(int value){
-        data = value;
-        next = NULL;
-    }
-};
-int main(){
-    Node *top = NULL;
-    Node *newNode , *temp;
+﻿// #include<iostream>
+// using namespace std;
 
-    newNode = new Node(10);
-    newNode->next = top;
-    top = newNode;
+// class Node{
+// public:
+//     int data;
+//     Node *next;
 
-    newNode = new Node(20);
-    newNode->next = top;
-    top = newNode;
+//     Node(int value){
+//         data = value;
+//         next = NULL;
+//     }
+// };
 
-    newNode = new Node(30);
-    newNode->next = top;
-    top = newNode;
+// void push(Node *&top, int value){
+//     Node *newNode = new Node(value);
+//     newNode->next = top;
+//     top = newNode;
+// }
 
+// void pop(Node *&top){
+//     if(top == NULL){
+//         cout << "\nStack is empty. Cannot pop.";
+//         return;
+//     }
 
-    // display stack 
+//     Node *temp = top;
+//     cout << "\nPopped: " << top->data;
+//     top = top->next;
+//     delete temp;
+// }
 
-    cout<<"Stack : ";
-    temp = top;
+// void display(Node *top){
+//     cout << "Stack is: ";
+//     while(top != NULL){
+//         cout << top->data << " ";
+//         top = top->next;
+//     }
+// }
 
-    while(temp != NULL){
-        cout<<temp->data<<" ";
-        temp = temp->next;
-    }
+// int main(){
+//     Node *top = NULL;
 
-    // applying the pop operation in the stacck 
-    if(top == NULL){
-        cout<<"\nStack is empty : "<<" ";
-    }
-    else{
-        temp = top;
-        cout<<"\nDeleted : "<<top->data;
-        top = top->next;
-        delete temp;
-    }
+//     push(top, 10);
+//     push(top, 20);
+//     push(top, 30);
+//     push(top, 40);
+//     display(top);
 
-    // display after POP 
-    cout << "\nAfter Pop: ";
+//     // Demonstrate push and pop operations.
+//     push(top, 50);
+//     cout << "\nAfter pushing 50: ";
+//     display(top);
 
+//     pop(top);
+//     cout << "\nAfter pop: ";
+//     display(top);
 
-    temp = top;
-    while(temp != NULL){
-        cout<<temp->data<<" ";
-        temp = temp->next;
-    }
-    return 0;
-}
-
+//     return 0;
+// }
